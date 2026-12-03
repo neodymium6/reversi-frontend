@@ -32,6 +32,8 @@ RUN npm run build
 # ============================================
 FROM nginx:1.30.7-alpine
 
+RUN apk --no-cache upgrade libxml2
+
 # Copy custom nginx configuration
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
